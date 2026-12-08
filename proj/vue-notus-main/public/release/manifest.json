@@ -1,0 +1,75 @@
+{
+  "version": "2026.12-rc1",
+  "prepared": "2026-12-03",
+  "github": null,
+  "doi": null,
+  "archives": {
+    "Expression.zip": {
+      "bytes": 44439538,
+      "sha256": "44aa4a671912765276c67fa00d099731daf6bbeddbf37f7a7ff57f994f6a7714",
+      "members": [
+        "mouse/PRJNA433105_mouse_NA_Nitroglycerin.txt",
+        "mouse/PRJNA433105_mouse_NA_Vehicle.txt",
+        "mouse/PRJNA433105_mouse_TG_Nitroglycerin.txt",
+        "mouse/PRJNA433105_mouse_TG_Vehicle.txt",
+        "mouse/PRJNA522868_mouse_NA_OIH.txt",
+        "mouse/PRJNA522868_mouse_NA_Vehicle.txt",
+        "mouse/PRJNA522868_mouse_TG_OIH.txt",
+        "mouse/PRJNA522868_mouse_TG_Vehicle.txt",
+        "mouse/PRJNA606043_mouse_Astrocyte_cKOP17.txt",
+        "mouse/PRJNA606043_mouse_Astrocyte_cKOP24.txt",
+        "mouse/PRJNA606043_mouse_Astrocyte_CtrlP17.txt",
+        "mouse/PRJNA606043_mouse_Astrocyte_CtrlP24.txt",
+        "rat/PRJNA315518_rat_TG_CTRL.txt",
+        "rat/PRJNA315518_rat_TG_GTN30.txt",
+        "rat/PRJNA315518_rat_TG_GTN90.txt",
+        "human/PRJEB40032_homo_PBMC_Health.txt",
+        "human/PRJEB40032_homo_PBMC_Migraine.txt",
+        "human/PRJEB67312_homo_PBMC_Health.txt",
+        "human/PRJEB67312_homo_PBMC_Migraine.txt",
+        "human/PRJNA1163973_homo_PBMC_Health.txt",
+        "human/PRJNA1163973_homo_PBMC_Migraine.txt",
+        "human/PRJNA777452_homo_hiPSC_Control.txt",
+        "human/PRJNA777452_homo_hiPSC_Migraine-stimulus-18hours.txt",
+        "human/PRJNA777452_homo_hiPSC_Migraine-stimulus-20-mins.txt",
+        "human/PRJNA777452_homo_hiPSC_Migraine-stimulus-50-mins.txt",
+        "human/PRJNA777452_homo_hiPSC_Migraine-stimulus-90-mins.txt"
+      ]
+    },
+    "Diff.zip": {
+      "bytes": 14573160,
+      "sha256": "fd2c8660fdb30125db9da3874dc7525e47fca8b1b4ba7923d8d1a61dc017001a",
+      "members": [
+        "diff/PRJEB40032_homo_PBMC_Migraine_Health.txt",
+        "diff/PRJEB67312_homo_PBMC_Migraine_Health.txt",
+        "diff/PRJNA1163973_homo_PBMC_Migraine_Health.txt",
+        "diff/PRJNA315518_rat_TG_GTN30_CTRL.txt",
+        "diff/PRJNA315518_rat_TG_GTN90_CTRL.txt",
+        "diff/PRJNA433105_mouse_NA_Nitroglicerin_CTRL.txt",
+        "diff/PRJNA433105_mouse_TG_Nitroglicerin_CTRL.txt",
+        "diff/PRJNA522868_mouse_NA_Morphine_CTRL.txt",
+        "diff/PRJNA522868_mouse_TG_Morphine_CTRL.txt",
+        "diff/PRJNA606043_mouse_Astrocyte_cKOP17_CTRL.txt",
+        "diff/PRJNA606043_mouse_Astrocyte_cKOP24_CTRL.txt",
+        "diff/PRJNA777452_homo_hiPSC_L_CTRL.txt",
+        "diff/PRJNA777452_homo_hiPSC_M_CTRL.txt",
+        "diff/PRJNA777452_homo_hiPSC_ON_CTRL.txt",
+        "diff/PRJNA777452_homo_hiPSC_S_CTRL.txt"
+      ]
+    },
+    "Node.zip": {
+      "bytes": 2603494,
+      "sha256": "ef1d35938b6e1a27c120c89c41ae1b56b0c082e98b9328ad16c4c282cd6852d0",
+      "members": [
+        "nodes.csv"
+      ]
+    },
+    "Relationship.zip": {
+      "bytes": 20049267,
+      "sha256": "d8fe0048a2164ef0bee561eff191bb137c6fccadc84a4496cfa4e8119e2e6a49",
+      "members": [
+        "relationships.csv"
+      ]
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "snapshot_id": "prospective-pubmed-crdt-20260901-20261031-v1",
+  "query": "((\"migraine\"[Title/Abstract] OR \"migraine disorders\"[MeSH Terms] OR \"headache\"[Title/Abstract] OR \"cephalalgia\"[Title/Abstract] OR \"migraine headache\"[Title/Abstract] OR \"migraines\"[Title/Abstract]) AND \"Journal Article\"[ptyp] AND \"English\"[lang]) AND (\"2026/09/01\"[CRDT] : \"2026/10/31\"[CRDT])",
+  "pubmed_query_translation": "(\"migraine\"[Title/Abstract] OR \"migraine disorders\"[MeSH Terms] OR \"headache\"[Title/Abstract] OR \"cephalalgia\"[Title/Abstract] OR \"migraine headache\"[Title/Abstract] OR \"migraines\"[Title/Abstract]) AND \"Journal Article\"[Publication Type] AND \"English\"[Language] AND 2026/09/01:2026/10/31[Date - Create]",
+  "date_window": "PubMed record creation (CRDT), 2026-09-01 through 2026-10-31 inclusive",
+  "assembled_utc": "2026-12-03T04:56:32.681222+00:00",
+  "unique_search_pmids": 1112,
+  "fetched_citations": 1112,
+  "non_journal_records": 7,
+  "missing_abstract": 28,
+  "historic_unique_pmids": 64865,
+  "overlapping_historic_graph": 4,
+  "overlapping_with_abstract": 0,
+  "document_count": 1077,
+  "search_sha256": "96dce176769789186913bacdc078c8993f69729bddc3349fecc1f0f8aa976226",
+  "historic_graph_sha256": "7090dac295d1fb294abc0247ff1db61a6b5cd47b2ce982b1b9e53bb2d561b335",
+  "corpus_sha256": "82f79d2350bf9154f052ad317d62562a0d5a228155be4e3007b420963bb920c3",
+  "xml_sha256": {
+    "batch_00.xml": "9f3678060545ee14898ec564a1e1e692d90e77009da2b024732f4a1b8c76b5fc",
+    "batch_01.xml": "b34c2aa96118c7e2bc9558174f19ec5c692c08ed7c38e873e00039825576cfcd",
+    "batch_02.xml": "b3e7908b58a8d091fab0c0252d5a388d2835a02ad660317923571a938b60c3a4",
+    "batch_03.xml": "3a7728c6a09bc3198c05d8509ad3b4bc63200a8e13d38ca1dab7d2c1bc31bcc5",
+    "batch_04.xml": "5cf17b2ef95a37a1d3bd247740b01f350eb4dc76b028a96db05dd996124d8bac",
+    "batch_05.xml": "f546e3a05880da49e041a534f96bb960723320315a044148ce5d88f3c6f0e9cc",
+    "batch_06.xml": "ae4ba6201f7b88eb52a53eb5f4d5eada681d1a2fe8cc7e7e6c4609bb933ec987",
+    "batch_07.xml": "98f7f541f2269a9fb68aed0a2a5b28a2e10037397ac10536f695ad00b9b06538",
+    "batch_08.xml": "a8f49667d4df6284d94f3a004dca2d6aaa919336ba708efe6a02ec36279c93c2",
+    "batch_09.xml": "86d9860bc2d2c496c5ead4d224e406c78d6fcb3150c241824db17f7d28016a88",
+    "batch_10.xml": "a0fd01a16919aefcb036d1e2419b936a4527e2c22c9c53108fa459a2432afa54",
+    "batch_11.xml": "b2197ef67bdf6876c27ad4ee28e1e92a9c1899c8225c3202c68ed4b3f9846171"
+  },
+  "text_content": "Original primary abstract paragraphs in order, stripped at edges and joined by a newline. No titles.",
+  "rights_notice": "https://pubmed.ncbi.nlm.nih.gov/disclaimer/",
+  "assignment_file_sha256": "0ad45124c1b1eb360878a6c8b657595b11f448555c3897f608c14c488f8dd80a",
+  "random_seed": 20261203,
+  "pilot": 20,
+  "gold": 100,
+  "eligible_for_sampling": 1077,
+  "baseline": {
+    "version": "prospective-exact-names-triggers-v1",
+    "script_sha256": "6c33f3206410e14ba7f91cb01a7a01eaeea09429dbcc3d43f31828e3c43fc2b4",
+    "node_dictionary_sha256": "6e5bc4b1305ccdaca43292da0ef7f2d2bdd6c2937d050b070d140b5f0df93bf5",
+    "splits": {
+      "pilot": {
+        "documents": 20,
+        "entities": {
+          "DNA": 406,
+          "RNA": 7,
+          "cell_line": 35,
+          "cell_type": 126,
+          "disease": 142,
+          "drug": 42,
+          "gene": 10,
+          "herb": 1,
+          "species": 18
+        },
+        "relations": {
+          "associated_with": 6,
+          "causes": 2,
+          "targets": 1,
+          "treats": 1
+        },
+        "empty_entity_documents": 0,
+        "empty_relation_documents": 13,
+        "texts_sha256": "115eeb123d2b53b876d8e9314ea33f03eae3b366162d96b0df227e7ba2734ac0",
+        "predictions_sha256": "d82c1a34decfbd0a85f0f0f952a14829ae8d66555f796e803129e0aec7ac5e57"
+      },
+      "gold": {
+        "documents": 100,
+        "entities": {
+          "DNA": 1629,
+          "RNA": 37,
+          "cell_line": 188,
+          "cell_type": 381,
+          "disease": 541,
+          "drug": 209,
+          "gene": 68,
+          "herb": 1,
+          "species": 129
+        },
+        "relations": {
+          "associated_with": 25,
+          "causes": 5,
+          "induces": 6,
+          "inhibits": 1,
+          "targets": 1
+        },
+        "empty_entity_documents": 0,
+        "empty_relation_documents": 68,
+        "texts_sha256": "d57be9baf177125927c7e7f45094638a761929dfb7cf87e6166d6ab3d59a8089",
+        "predictions_sha256": "4510f2e1d0874506fb03da207a7fccad6ed1e7c4bf4d3134ee8aca10546f6ed6"
+      }
+    },
+    "status": "Prediction counts only. No adjudicated biological performance metrics."
+  },
+  "status": "Human annotation and scoring pending. Predictions belong to the new reference baseline only."
+}

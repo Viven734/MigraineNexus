@@ -1,0 +1,4 @@
+symbol	entrez_id	pmid	decision	reason
+OLR1	4973	21755523	reject	Study measures PON1 and oxidized LDL. The evidence sentence does not identify the oxidized-LDL receptor OLR1.
+S100B	6285	14748774	reject	S100 labels the trial arm receiving 100 mg sumatriptan.
+S100B	6285	16324163	retain	Study measures serum S100beta in children with recurrent headache and explicitly discusses migraine. Clinical population and measurement differ from adult blood transcriptomes.

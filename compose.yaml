@@ -1,0 +1,74 @@
+name: migrainenexus
+services:
+  database:
+    image: mariadb:10.3.39
+    environment:
+      MYSQL_DATABASE: migraine
+      MYSQL_USER: migraine
+      MYSQL_PASSWORD: ${MIGRAINE_DB_PASSWORD:?run prepare.py}
+      MYSQL_ROOT_PASSWORD: ${LOCAL_DB_ROOT_PASSWORD:?run prepare.py}
+    volumes:
+      - sql-data:/var/lib/mysql
+      - ./.local/data/science.sql.gz:/docker-entrypoint-initdb.d/01-science.sql.gz:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=tcp -h127.0.0.1 -umigraine -p\"$$MYSQL_PASSWORD\" migraine -Nse 'SELECT 1 FROM human_gene LIMIT 1' | grep -qx 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 90
+  graph-import:
+    image: neo4j:3.5.35
+    user: root
+    entrypoint: ["/bin/sh", "/scripts/import-graph.sh"]
+    volumes:
+      - graph-data:/data
+      - ./.local/data/graph:/import:ro
+      - ./revision/deploy/import-graph.sh:/scripts/import-graph.sh:ro
+  graph:
+    image: neo4j:3.5.35
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?run prepare.py}
+    volumes:
+      - graph-data:/data
+    depends_on:
+      graph-import:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p \"$${NEO4J_AUTH#neo4j/}\" 'RETURN 1' >/dev/null"]
+      interval: 10s
+      timeout: 10s
+      retries: 60
+  api:
+    build:
+      context: .
+      dockerfile: revision/deploy/backend.Dockerfile
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?run prepare.py}
+      MIGRAINE_ALLOWED_HOSTS: ${MIGRAINE_ALLOWED_HOSTS:-localhost,127.0.0.1}
+      MIGRAINE_DB_HOST: database
+      MIGRAINE_DB_PASSWORD: ${MIGRAINE_DB_PASSWORD:?run prepare.py}
+      NEO4J_URI: bolt://graph:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: ${NEO4J_PASSWORD:?run prepare.py}
+    volumes:
+      - ./.local/data/download:/app/download:ro
+      - ./.local/data/human:/app/human:ro
+      - ./.local/data/mouse:/app/mouse:ro
+      - ./.local/data/rat:/app/rat:ro
+    depends_on:
+      database:
+        condition: service_healthy
+      graph:
+        condition: service_healthy
+  web:
+    build:
+      context: .
+      dockerfile: revision/deploy/web.Dockerfile
+    volumes:
+      - ./.local/data/manifest.json:/usr/share/nginx/html/release/manifest.json:ro
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - api
+volumes:
+  graph-data:
+  sql-data:
